@@ -1,0 +1,255 @@
+---
+title: "Taller de Quarto"
+subtitle: "Quarto basics"
+date: last-modified
+date-format: long 
+lang: es
+execute: 
+    daemon: 7200
+format:
+  revealjs:
+    width: 1280
+    height: 720
+    theme: moon
+    slide-number: true
+    center-title-slide: false
+    slide-level: 2
+    reference-location: document
+    code-block-height: 650px
+  pptx:
+    echo: false
+    reference-doc: plantilla.pptx
+    slide-number: true
+    fig-dpi: 200
+    slide-level: 2
+bibliography: reference.bib
+csl: chicago-author-date.csl
+jupyter: python3
+---
+
+# Overview
+Quarto está basado en Pandoc y usa sus variaciones de markdown.  Markdown es un formato de texto que está diseñado para hacer que escribir, y más importante leer documentos sea muy fácil.
+
+# ¿Qué se puede hacer con Quarto?
+| Tipo de salida               | Descripción                                                            |
+| ---------------------------- | ---------------------------------------------------------------------- |
+|**Documentos**            | Informes técnicos, artículos, papers                          |
+| **Presentaciones**       |Reveal.js, Beamer, PowerPoint |
+| **Sitios web**            | Blogs, portafolios, documentación                                      |
+| **Libros**                | Libros científicos, técnicos, educativos                               |
+| **Dashboards**            | Reportes interactivos               |
+| **Notebooks ejecutables** | Jupyter convertidos en HTML/PDF/otros                     |
+
+
+# Lenguajes 
+Quarto soporta múltiples lenguajes en un mismo proyecto o archivo:
+
+- Python
+
+- R
+
+- Julia
+
+# Uso de Quarto
+
+Para iniciar un documento de quarto se debe:
+
+- Guardar el archivo con la extensión *.qmd*
+
+# Encabezado
+- Colocar primero el encabezado:
+
+::: {.callout-note appearance="simple"}
+# ---
+title: "Taller de Quarto" <br>
+subtitle: "Quarto basics"<br>
+format:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;revealjs: default<br>
+&nbsp;&nbsp;&nbsp;&nbsp;pdf: default<br>
+&nbsp;&nbsp;&nbsp;&nbsp;docx: default<br>
+jupyter: python3<br>
+
+:::
+# Markdown basics
+## Formato
+ \*italics\*, \*\*bold \*\*, \*\*\*bold italics\*\*\*
+
+## Títulos, subtítulos, etc.
+
+\# Títulos 1 <br>
+\#\# Subtítulos 1 <br>
+\#\#\# Subtítulos 2 <br>
+\#\#\#\# SUbtítulos 3 <br>
+\#\#\#\#\# SUbtítulos 4 <br>
+\#\#\#\#\#\# SUbtítulos 5 <br>
+
+
+## Agregar Imágenes y links
+### Links: 
+
+1. \<https://quarto.org\><br>
+
+El link se vería así <https://quarto.org>
+
+2. [Quarto](\https://quarto.org\)
+
+ El link se ve así:  [Quarto](\https://quarto.org\)
+
+## Imágenes con referencias
+
+\![Aquí se debe poner la descripción]\(figs/elephant.png\)\{\#fig-elephant\}
+
+
+![Aquí se debe poner la descripción](figs/elephant.png){#fig-elephant}
+
+Llamar a la figura con \@ fig-elephant
+
+
+Llamar a la figura con @fig-elephant
+
+# Python
+
+## Código
+
+```{python}
+
+import math
+
+def calcular_area_circulo(radio):
+  """Calcula el área de un círculo dado su radio."""
+  area = math.pi * (radio ** 2)
+  return area
+
+# Ejemplo de uso:
+radio_del_circulo = 5
+area_calculada = calcular_area_circulo(radio_del_circulo)
+```
+
+El área del círculo de radio 5 es `{python} round(area_calculada,2)` 
+
+```{python}
+#| echo: true
+#| code-line-numbers: "|6|9"
+
+import math
+
+def calcular_area_circulo(radio):
+  """Calcula el área de un círculo dado su radio."""
+  area = math.pi * (radio ** 2)
+  return area
+
+# Ejemplo de uso:
+radio_del_circulo = 5
+area_calculada = calcular_area_circulo(radio_del_circulo)
+```
+::: footer
+Se puede editar el footer
+:::
+# Figuras
+Para una demostracion de una figura en python, ver @fig-polar.
+
+```{python}
+#| label: fig-polar
+#| fig-cap: "A line plot on a polar axis"
+#| column: margin
+
+
+
+
+import numpy as np
+import matplotlib.pyplot as plt
+
+x = np.linspace(0, 10, 100)
+
+fig, axs = plt.subplots(2, 2)
+for ax in axs.ravel():
+    ax.plot(x, np.sin(x))
+    ax.set_xlabel("Eje X")
+    ax.set_ylabel("Eje Y")
+    ax.set_title("Seno")
+#fig.tight_layout()
+
+plt.show()
+```
+## Código de la figura
+```python
+#| label: fig-polar
+#| fig-cap: "A line plot on a polar axis"
+
+
+x = np.linspace(0, 10, 100)
+
+fig, axs = plt.subplots(2, 2)
+for ax in axs.ravel():
+    ax.plot(x, np.sin(x))
+    ax.set_xlabel("Eje X")
+    ax.set_ylabel("Eje Y")
+    ax.set_title("Seno")
+#fig.tight_layout()
+
+plt.show()
+```
+
+
+# Ecuaciones 
+
+#
+:::: {.columns}
+
+::: {.column width="40%"}
+
+### Ecuación en una línea
+\$ c\^2 = b\^2+a\^2\$
+
+La ecuación en una línea se vería así $c^2 = b^2+a^2$
+
+:::
+
+::: {.column width="60%"}
+
+### Ecuación centrada
+\$\$ c\^2 = b\^2+a\^2\$\$
+
+
+La ecuación centrada se vería así
+
+$$ c^2 = b^2+a^2 $$
+
+:::
+
+
+
+::::
+
+#
+
+
+### Ecuación referenciada
+
+\$\$ c\^2 = b\^2+a\^2\$\$ \{#eq-pythagoras}
+$$
+ c^2 = b^2+a^2 
+$$ {#eq-pythagoras}
+
+
+# Referencias en Quarto
+
+Para mostrar como se referencia en Quarto 
+La desigualdad de Cauchy-Schwarz [^longnote]
+$$
+|\langle u, v \rangle| \leq ||u||||v|| 
+$$ {#eq-Cauchy-Schwarz}
+
+[^longnote]: ver [@axler1997linear]
+
+::: {.notes}
+Esto sirve para poner notas en "notas al orador "
+:::
+
+
+
+# Referencias
+
+:::{#refs}
+
+:::

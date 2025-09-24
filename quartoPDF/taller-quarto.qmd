@@ -1,0 +1,110 @@
+---
+title: "Documento en PDF en Quarto"
+subtitle: "Compilad con xelatex"
+autho: "Rubí Ramírez"
+lang: es
+pdf-engine: xelatex
+format: 
+    pdf:
+        documentclass: report
+        papersize: letter
+        keep-tex: true
+        geometry: "top=2.54cm, bottom=2.54cm, left=2.54cm, right=2.54cm"
+        toc: true
+        lof: true
+    html: default
+    docx: default
+#include-before-body: template.tex
+bibliography: reference.bib
+csl: chicago-author-date.csl
+jupyter: python3
+---
+
+
+# Primera sección 
+
+## Primera subsección
+{{< lipsum 1 >}}
+
+La desigualdad de Cauchy-Schwarz [@axler1997linear]
+
+$$
+|\langle u, v \rangle |\leq ||u|| ||v|| 
+$$ {#eq-Cauchy-Schwarz}
+
+La demostración de la [Ec. @eq-Cauchy-Schwarz] se deja como ejercicio para el lector.
+
+# Imágenes
+
+### La desigualdad de trinagular 
+
+![Desigualdad Triangular](desigualdadtriangular.png){#fig-dt fig-alt="A drawing of an elephant." fig-align="center" width=40%}
+
+
+El libro se puede obtener en el siguiente link: [Libro de Axler](https://linear.axler.net/LADR4e.pdf)
+
+Citar la figura [Fig. @fig-dt]
+
+
+# Callouts 
+::: {.callout-note}
+Se puede agregar notas
+{{< lipsum 1 >}}
+:::
+
+::: {.callout-tip}
+## Titulo
+Este es un tip
+{{< lipsum 1 >}}
+:::
+
+::: {.callout-caution collapse="true"}
+## Un ejemplo de precaución 
+Un ejemplo de precaución
+{{< lipsum 1 >}}
+:::
+
+
+# Tablas:
+
+| Right | Left | Default | Center |
+|------:|:-----|---------|:------:|
+|   12  |  12  |    12   |    12  |
+|  123  |  123 |   123   |   123  |
+|    1  |    1 |     1   |     1  |
+
+# Notas al pie de página
+
+Aquí hay una nota de pie,^[Primera nota de pie ]
+
+# Código 
+```{python}
+#| label: fig-polar
+#| fig-cap: "A line plot on a polar axis"
+#| echo: false
+import numpy as np
+import matplotlib.pyplot as plt
+
+r = np.arange(0, 2, 0.01)
+theta = 2 * np.pi * r
+fig, ax = plt.subplots(
+  subplot_kw = {'projection': 'polar'} 
+)
+ax.plot(theta, r)
+ax.set_rticks([0.5, 1, 1.5, 2])
+ax.grid(True)
+
+plt.show()
+
+```
+
+
+{{< lipsum 1 >}}
+
+
+
+# Referencias
+
+
+::: {#refs}
+:::
